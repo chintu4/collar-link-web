@@ -30,6 +30,9 @@ jobs:
       - name: Clone upstream source
         run: git clone --depth 1 https://github.com/Family-Solutions/CollarLinkApp.git "$RUNNER_TEMP/src"
 
+      - name: Translate UI to English
+        run: node "$GITHUB_WORKSPACE/tools/translate.mjs" "$RUNNER_TEMP/src"
+
       - name: Build
         working-directory: ${{ runner.temp }}/src
         run: |
